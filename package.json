@@ -1,0 +1,24 @@
+{
+  "name": "antimcbot",
+  "version": "1.0.0",
+  "description": "AntiMCBot \u2014 kicks accounts that send external anonymous /me messages in a Minecraft Bedrock room",
+  "author": "StarAwA117 <starawa10001@outlook.com> (https://starawa117.github.io)",
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "main": "main.js",
+  "bin": {
+    "antimcbot": "main.js"
+  },
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --test",
+    "audit": "node scripts/audit.js && node scripts/dep-audit.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bedrock-nethernet-client": "^0.8.4",
+    "prismarine-xbox-services": "PrismarineJS/prismarine-xbox-services#052a9676f514c5470a723651b1dbb1adcf238944"
+  }
+}
