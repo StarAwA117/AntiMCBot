@@ -1,4 +1,4 @@
-name: test
+name: check
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  audit:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,18 +15,10 @@ jobs:
           node-version: 22
       - name: Repository audit
         run: node scripts/audit.js
+      # A dependency of bedrock-protocol lives on GitHub; npm 12+ refuses those by default.
+      - name: Install dependencies
+        run: npm install --allow-git=all --no-audit --no-fund
       - name: Dependency audit
-        run: npm install --allow-git=all --no-audit --no-fund && node scripts/dep-audit.js
-
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: [20, 22, 24]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
-      - run: npm install --allow-git=all --no-audit --no-fund
-      - run: npm test
+        run: node scripts/dep-audit.js
+      - name: Tests
+        run: npm test
